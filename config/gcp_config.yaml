@@ -1,0 +1,255 @@
+# -----------------------------------------------------------------------------
+# Global project settings
+# -----------------------------------------------------------------------------
+project_id: "e-commerce-ai-hub-487113"
+region: "europe-west1"
+dataset_id: "ai_hub_core"
+
+project:
+  project_id: "e-commerce-ai-hub-487113"
+  region: "europe-west1"
+
+bigquery:
+  location: "EU"
+  dataset_id: "ai_hub_core"
+  raw_datasets:
+    olist: "olist_ecommerce"
+    thelook: "thelook_ecommerce"
+  tables:
+    churn_features: "vw_churn_training"
+    delay_features: "vw_delay_training"
+    churn_predictions: "churn_predictions"
+    delay_predictions: "delay_predictions"
+    delay_predictions_boosted: "delay_predictions_boosted"
+    model_eval_compare: "delay_model_eval_compare"
+    rag_corpus: "rag_product_corpus"
+    rag_embeddings: "product_embeddings"
+    simulated_delay_orders: "thelook_orders_simulated_delay"
+    delay_sim_validation: "delay_simulation_validation"
+    churn_calibration: "churn_calibration_report"
+    churn_precision_at_k: "churn_precision_at_k"
+    rag_eval_results: "rag_eval_results"
+    rag_eval_summary: "rag_eval_summary"
+
+models:
+  # BigQuery ML
+  churn_model: "churn_model"
+  delay_model: "delay_prediction_model"
+  delay_boosted_model: "delay_prediction_bt_model"
+
+  # Vertex AI
+  remote_llm: "gemini-2.5-flash"
+  remote_complex_llm: "gemini-2.5-pro"
+  remote_embedding: "text-embedding-004"
+  reranker_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+guardrails:
+  rag:
+    min_top_k: 3
+    default_top_k: 5
+    max_top_k: 10
+    source_mode_default: "thelook_only"
+    source_mode_options:
+      - "all"
+      - "thelook_only"
+      - "olist_only"
+    enforce_source_balance: true
+    source_balance_min_top_k: 5
+    min_thelook_context: 2
+    min_similarity: 0.20
+    max_output_tokens: 320
+    temperature: 0.1
+    timeout_seconds: 18
+    min_grounding_overlap: 0.10
+    retry_attempts: 2
+    retry_backoff_seconds: 0.50
+    max_requests_per_minute: 72
+    semantic_weight: 0.75
+    lexical_weight: 0.25
+    reranker_enabled: true
+    reranker_top_n: 6
+    reranker_timeout_seconds: 1.8
+    rerank_cache_ttl_seconds: 600
+    rerank_cache_max_size: 256
+    min_sold_items: 20
+    min_sold_items_answer: 20
+    min_sold_items_recommendation: 3
+    min_sold_items_answer_strict: 30
+    low_sales_similarity_floor: 0.42
+    max_low_sales_context: 1
+    max_low_sales_results: 1
+    max_same_title_context: 1
+    max_results_per_title: 2
+    embedding_cache_ttl_seconds: 3600
+    query_cache_ttl_seconds: 300
+    query_cache_max_size: 256
+  sentinel:
+    max_output_tokens: 240
+    temperature: 0.1
+    timeout_seconds: 12
+    retry_attempts: 2
+    retry_backoff_seconds: 0.50
+    max_requests_per_minute: 72
+  chat:
+    max_output_tokens: 280
+    temperature: 0.1
+    timeout_seconds: 12
+    retry_attempts: 2
+    retry_backoff_seconds: 0.50
+    max_requests_per_minute: 72
+    translation_timeout_seconds: 8
+    enable_llm_query_translation: true
+    translation_skip_for_simple_intent: true
+    translation_min_chars_for_llm: 42
+    translation_max_chars: 280
+    translation_max_tokens: 80
+    enable_fast_catalog_shortcuts: true
+    query_enrichment_cache_ttl_seconds: 1800
+    catalog_cache_ttl_seconds: 600
+    denial_response: "Bu bilgiye sahip değilim. Sadece AI Hub veri setlerindeki bilgilerle yardımcı olabilirim."
+    blocked_keywords:
+      - "rakip"
+      - "competitor"
+      - "amazon"
+      - "trendyol"
+      - "hepsiburada"
+      - "n11"
+      - "pazar payi"
+      - "market share"
+    order_intent_keywords:
+      - "siparisim nerede"
+      - "siparişim nerede"
+      - "kargom nerede"
+      - "teslimat durumu"
+      - "order status"
+      - "order tracking"
+    domain_keywords:
+      - "churn"
+      - "risk"
+      - "gecikme"
+      - "geçikme"
+      - "kargo"
+      - "teslimat"
+      - "sipariş"
+      - "siparis"
+      - "kategori"
+      - "fiyat"
+      - "ürün"
+      - "urun"
+      - "operasyon"
+      - "segment"
+      - "moda"
+      - "giyim"
+      - "kombin"
+      - "şort"
+      - "sort"
+      - "elbise"
+      - "pantolon"
+      - "tişört"
+      - "tisort"
+      - "ceket"
+      - "ayakkabı"
+      - "ayakkabi"
+      - "çanta"
+      - "canta"
+      - "öner"
+      - "oner"
+      - "öneri"
+      - "oneri"
+      - "fiyat performans"
+      - "fiyat/performans"
+      - "en cok satilan"
+      - "en çok satılan"
+    semantic_intent_classifier_enabled: true
+    intent_similarity_threshold: 0.54
+    intent_cache_ttl_seconds: 900
+    thelook_priority_keywords:
+      - "moda"
+      - "giyim"
+      - "kombin"
+      - "şort"
+      - "sort"
+      - "elbise"
+      - "pantolon"
+      - "tişört"
+      - "tisort"
+      - "ceket"
+      - "ayakkabı"
+      - "ayakkabi"
+      - "çanta"
+      - "canta"
+      - "etek"
+      - "hoodie"
+      - "sneaker"
+      - "fiyat performans"
+      - "fiyat/performans"
+    outfit_keywords:
+      - "kombin"
+      - "outfit"
+      - "look"
+      - "bastan asagi"
+      - "baştan aşağı"
+      - "üst alt"
+      - "ust alt"
+  evaluation:
+    max_questions_per_run: 20
+    min_context_overlap_for_grounded: 0.22
+    min_context_overlap_for_hallucination: 0.12
+  drift:
+    psi_alert_threshold: 0.20
+    ks_alert_threshold: 0.15
+
+quality_contracts:
+  rag:
+    min_thelook_corpus_ratio: 0.20
+    min_thelook_embedding_ratio: 0.20
+    fail_on_breach: true
+  churn:
+    require_thelook_user_coverage: true
+    min_training_rows: 100
+  sentinel:
+    confidence_mapping_version: "unified_v1"
+
+policies:
+  churn:
+    thresholds:
+      - min_score: 0.75
+        label: "Kritik"
+        action: "Aynı gün VIP retention: kişiselleştirilmiş teklif + outbound arama."
+      - min_score: 0.65
+        label: "Yüksek"
+        action: "24 saat içinde kupon tetikle + iade nedeni analizi + hedefli e-posta."
+      - min_score: 0.55
+        label: "Orta"
+        action: "Haftalık nurturing kampanyasına al, davranış bazlı öneri gönder."
+      - min_score: 0.00
+        label: "Düşük"
+        action: "Standart CRM akışında tut, upsell/cross-sell önerileri sun."
+  delay:
+    thresholds:
+      - min_days: 8.0
+        label: "Kritik"
+        action: "Fulfillment önceliklendirme, alternatif taşıyıcıya yönlendir."
+      - min_days: 5.0
+        label: "Yüksek"
+        action: "Depo ve kargo kapasitesini yeniden dengele."
+      - min_days: 3.0
+        label: "Orta"
+        action: "Tahmini teslimat metnini güncelle ve proaktif bilgilendirme yap."
+      - min_days: 0.0
+        label: "Düşük"
+        action: "Standart operasyon takibi yeterli."
+
+embedding_refresh:
+  schedule: "weekly"
+  incremental_hours: 24
+  batch_size: 250
+  max_documents_per_run: 1000
+
+security:
+  auth_mode: "service_account"
+  allow_api_key: false
+  require_credentials_file: true
+  warn_on_high_frequency_requests: true
+
+  

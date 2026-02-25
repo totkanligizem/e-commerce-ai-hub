@@ -1,0 +1,57 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+.ipynb_checkpoints/
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- OS / Editor ---
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Configuration & Secrets ---
+.env
+.env.local
+.env.*
+!.env.example
+secrets/
+
+# Google / cloud credential and private key artifacts
+*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.der
+*.jks
+*.keystore
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+.streamlit/*.log
+
+# --- Logs / Local runtime artifacts ---
+logs/
+*.log
+*.tmp
+*.swp
+
+# --- Local data folders (never commit raw credential/data drops) ---
+GCS/

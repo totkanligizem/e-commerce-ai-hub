@@ -1,0 +1,30 @@
+# --- Core Data Processing ---
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.15.0
+kaleido>=0.2.1
+
+# --- Google Cloud Stack ---
+# ÖNEMLİ: Gemini 2.5 desteği için SDK'yı güncel tutuyoruz.
+google-cloud-bigquery>=3.10.0
+google-cloud-bigquery-storage>=2.25.0
+google-cloud-aiplatform>=1.43.0 
+google-cloud-storage>=2.10.0
+db-dtypes>=1.2.0
+pandas-gbq>=0.26.1
+
+# --- Frontend ---
+streamlit>=1.30.0
+streamlit-chat>=0.1.1
+
+# --- Vector Search ---
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.2
+
+# --- Utilities ---
+python-dotenv>=1.0.0
+pyyaml>=6.0
+pypdf>=6.7.0
+
+# --- Testing ---
+pytest>=8.0.0
